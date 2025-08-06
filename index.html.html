@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    button.small {
+      width: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>📦 Simple Stock Manager</h2>
+
+<input type="text" id="name" placeholder="Product Name">
+<input type="text" id="color" placeholder="Color">
+<input type="text" id="size" placeholder="Size">
+<input type="number" id="stock" placeholder="Stock Quantity">
+
+<button onclick="addProduct()">Add Product</button>
+
+<table id="stockTable">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Color</th>
+      <th>Size</th>
+      <th>Stock</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  const products = [];
+
+  function addProduct() {
+    const name = document.getElementById('name').value.trim();
+    const color = document.getElementById('color').value.trim();
+    const size = document.getElementById('size').value.trim();
+    const stock = parseInt(document.getElementById('stock').value.trim());
+
+    if (!name || !color || !size || isNaN(stock)) {
+      alert("Please fill in all fields correctly.");
+      return;
+    }
+
+    const product = { name, color, size, stock };
+    products.push(product);
+    renderTable();
+    clearForm();
+  }
+
+  function updateStock(index, change) {
+    products[index].stock += change;
+    if (products[index].stock < 0) products[index].stock = 0;
+    renderTable();
+  }
+
+  function renderTable() {
+    const tbody = document.querySelector("#stockTable tbody");
+    tbody.innerHTML = "";
+    products.forEach((p, i) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${p.name}</td>
+        <td>${p.color}</td>
+        <td>${p.size}</td>
+        <td>${p.stock}</td>
+        <td>
+          <button class="small" onclick="updateStock(${i}, 1)">+</button>
+          <button class="small" onclick="updateStock(${i}, -1)">−</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  function clearForm() {
+    document.getElementById('name').value = '';
+    document.getElementById('color').value = '';
+    document.getElementById('size').value = '';
+    document.getElementById('stock').value = '';
+  }
+</script>
+
+</body>
+</html>
